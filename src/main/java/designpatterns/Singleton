@@ -1,0 +1,47 @@
+package designpatterns;
+
+import java.sql.Connection;
+
+public class Singleton {
+//    Eager Loaded
+//    private static Singleton instance = new Singleton();
+//
+//    private Singleton(){
+//
+//    }
+//
+//    public static Singleton getSingletonInstance(){
+//        return instance;
+//    }
+
+//    Lazy Loaded
+    private static volatile Singleton instance;
+    private Singleton() {}
+
+    public static Singleton getInstance(){
+
+        if(instance==null){
+            synchronized (Singleton.class) {//for thread safety
+                if (instance == null) {
+                    instance = new Singleton();
+                }
+            }
+        }
+
+        return instance;
+    }
+
+    //Note non static method
+    public void doSomething(String msg){
+        System.out.println(msg);
+    }
+}
+
+
+
+class Test{
+    public static void main(String[] args){
+        Singleton singleton = Singleton.getInstance();
+        singleton.doSomething("hello");
+    }
+}
